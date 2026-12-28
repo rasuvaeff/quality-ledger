@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Psalm 7.50+ compatibility: `Internal\Assert::nonEmptyKeys()` no longer
+  carries `@psalm-assert` — an assertion of an array type the argument already
+  has is a `RedundantCondition` at every call site, and no caller needs the
+  narrowing. The runtime check is unchanged and `Assert` is `@internal`, so
+  there is no public API change.
+
 ## 0.2.1 — 2026-11-22
 
 - Mutation testing now counts code the tests execute but do not name in `#[Covers]`
