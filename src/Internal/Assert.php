@@ -36,8 +36,13 @@ final readonly class Assert
     }
 
     /**
+     * Runtime check only, with no `@psalm-assert` on purpose: since Psalm 7.50
+     * an assertion of an array type the argument already has is a
+     * `RedundantCondition`, and every caller passes a value whose docblock
+     * already promises `array<non-empty-string, …>`. The check is for callers
+     * no analyzer sees, not for narrowing.
+     *
      * @param array<array-key, mixed> $values
-     * @psalm-assert array<non-empty-string, mixed> $values
      */
     public static function nonEmptyKeys(array $values, string $name): void
     {

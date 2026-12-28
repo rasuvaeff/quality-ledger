@@ -162,7 +162,13 @@ prebuilt `composer-apcu-pcov-redis:local`-style image (see the monorepo's
   body is analysable and the call site keeps its narrow type. Do not "simplify"
   it back to an inline `if ($x === '')` — Psalm fails with
   `TypeDoesNotContainType` and the only ways out are a suppression (banned) or
-  dropping the annotation (worse).
+  dropping the annotation (worse). One asymmetry is deliberate:
+  `nonEmptyKeys()` carries **no** `@psalm-assert`. Since Psalm 7.50 an
+  assertion of an array type the argument already has is a
+  `RedundantCondition` at every call site (`RunReport::$metrics` is already
+  `array<non-empty-string, …>` by docblock), and no caller needs the
+  narrowing — the check is for callers no analyzer sees. Do not restore the
+  assertion for symmetry.
 - **Ids never leave `LedgerState` as raw array keys.** PHP stores a digit-only
   string key as an `int` the moment it is written, so `ids()`/`activeIds()`
   cast back with `(string)` and `$transitionsById` is private specifically so
